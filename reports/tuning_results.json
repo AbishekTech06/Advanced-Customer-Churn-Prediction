@@ -1,0 +1,80 @@
+{
+  "tuned_rf": {
+    "label": "Tuned Random Forest",
+    "model_name": "random_forest",
+    "n_candidates": 48,
+    "best_params": {
+      "max_depth": 6,
+      "max_features": "sqrt",
+      "min_samples_leaf": 1,
+      "min_samples_split": 2,
+      "n_estimators": 350
+    },
+    "best_roc_auc_cv": 0.847,
+    "cv_metrics": {
+      "accuracy": {
+        "mean": 0.7512,
+        "std": 0.0124
+      },
+      "precision": {
+        "mean": 0.5207,
+        "std": 0.0163
+      },
+      "recall": {
+        "mean": 0.7933,
+        "std": 0.0289
+      },
+      "f1": {
+        "mean": 0.6285,
+        "std": 0.0162
+      },
+      "roc_auc": {
+        "mean": 0.847,
+        "std": 0.0108
+      },
+      "pr_auc": {
+        "mean": 0.6594,
+        "std": 0.0204
+      }
+    }
+  },
+  "tuned_xgb": {
+    "label": "Tuned XGBoost",
+    "model_name": "xgboost",
+    "n_candidates": 32,
+    "best_params": {
+      "colsample_bytree": 0.9,
+      "learning_rate": 0.03,
+      "max_depth": 3,
+      "n_estimators": 150,
+      "subsample": 0.8
+    },
+    "best_roc_auc_cv": 0.8487,
+    "cv_metrics": {
+      "accuracy": {
+        "mean": 0.7501,
+        "std": 0.0115
+      },
+      "precision": {
+        "mean": 0.5188,
+        "std": 0.0145
+      },
+      "recall": {
+        "mean": 0.8087,
+        "std": 0.0271
+      },
+      "f1": {
+        "mean": 0.632,
+        "std": 0.0158
+      },
+      "roc_auc": {
+        "mean": 0.8487,
+        "std": 0.0125
+      },
+      "pr_auc": {
+        "mean": 0.6642,
+        "std": 0.0229
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "classifier_class": "XGBClassifier",
+  "n_samples_explained": 1000,
+  "n_features_explained": 50,
+  "base_value": 0.007558,
+  "top_10_features": [
+    {
+      "feature": "ContractDurationMonths",
+      "mean_abs_shap": 0.654905
+    },
+    {
+      "feature": "tenure",
+      "mean_abs_shap": 0.372055
+    },
+    {
+      "feature": "OnlineSecurity_No",
+      "mean_abs_shap": 0.236184
+    },
+    {
+      "feature": "InternetService_Fiber optic",
+      "mean_abs_shap": 0.194886
+    },
+    {
+      "feature": "TechSupport_No",
+      "mean_abs_shap": 0.149125
+    },
+    {
+      "feature": "IsElectronicCheck",
+      "mean_abs_shap": 0.133704
+    },
+    {
+      "feature": "MonthlyCharges",
+      "mean_abs_shap": 0.112406
+    },
+    {
+      "feature": "AvgMonthlySpend",
+      "mean_abs_shap": 0.105761
+    },
+    {
+      "feature": "Contract_Month-to-month",
+      "mean_abs_shap": 0.100745
+    },
+    {
+      "feature": "PaperlessBilling_No",
+      "mean_abs_shap": 0.087939
+    }
+  ],
+  "local_explanations": {
+    "high_risk": {
+      "predicted_churn_probability": 0.9178,
+      "base_value": 0.0076,
+      "key_profile": {
+        "tenure": 1,
+        "Contract": "Month-to-month",
+        "InternetService": "Fiber optic",
+        "PaymentMethod": "Electronic check",
+        "MonthlyCharges": 74.2,
+        "TotalCharges": 74.2
+      },
+      "top_positive_contributors": [
+        {
+          "feature": "tenure",
+          "shap_value": 0.7095
+        },
+        {
+          "feature": "ContractDurationMonths",
+          "shap_value": 0.5544
+        },
+        {
+          "feature": "OnlineSecurity_No",
+          "shap_value": 0.1993
+        },
+        {
+          "feature": "IsElectronicCheck",
+          "shap_value": 0.1755
+        },
+        {
+          "feature": "InternetService_Fiber optic",
+          "shap_value": 0.1735
+        }
+      ],
+      "top_negative_contributors": [
+        {
+          "feature": "AvgMonthlySpend",
+          "shap_value": -0.0415
+        },
+        {
+          "feature": "StreamingMovies_Yes",
+          "shap_value": -0.0193
+        },
+        {
+          "feature": "StreamingTV_Yes",
+          "shap_value": -0.0165
+        },
+        {
+          "feature": "MonthlyCharges",
+          "shap_value": -0.0116
+        },
+        {
+          "feature": "Contract_One year",
+          "shap_value": -0.0053
+        }
+      ]
+    },
+    "low_risk": {
+      "predicted_churn_probability": 0.027,
+      "base_value": 0.0076,
+      "key_profile": {
+        "tenure": 72,
+        "Contract": "Two year",
+        "InternetService": "No",
+        "PaymentMethod": "Mailed check",
+        "MonthlyCharges": 20.7,
+        "TotalCharges": 1482.3
+      },
+      "top_positive_contributors": [
+        {
+          "feature": "PaperlessBilling_No",
+          "shap_value": 0.0355
+        },
+        {
+          "feature": "BillingDelta",
+          "shap_value": 0.015
+        },
+        {
+          "feature": "HasProtectionAddon",
+          "shap_value": 0.0086
+        },
+        {
+          "feature": "InternetService_DSL",
+          "shap_value": 0.0054
+        },
+        {
+          "feature": "PaperlessBilling_Yes",
+          "shap_value": 0.0029
+        }
+      ],
+      "top_negative_contributors": [
+        {
+          "feature": "ContractDurationMonths",
+          "shap_value": -1.1856
+        },
+        {
+          "feature": "tenure",
+          "shap_value": -0.7921
+        },
+        {
+          "feature": "OnlineSecurity_No",
+          "shap_value": -0.3445
+        },
+        {
+          "feature": "TechSupport_No",
+          "shap_value": -0.21
+        },
+        {
+          "feature": "AvgMonthlySpend",
+          "shap_value": -0.1939
+        }
+      ]
+    }
+  }
+}

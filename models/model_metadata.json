@@ -1,0 +1,142 @@
+{
+  "project": "Advanced Customer Churn Prediction Using Explainable AI",
+  "created_utc": "2026-12-18 11:25:52 UTC",
+  "selected_model_key": "tuned_xgb",
+  "selected_model_label": "Tuned XGBoost",
+  "model_type": "xgboost",
+  "best_hyperparameters": {
+    "colsample_bytree": 0.9,
+    "learning_rate": 0.03,
+    "max_depth": 3,
+    "n_estimators": 150,
+    "subsample": 0.8
+  },
+  "cv_strategy": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+  "cv_metrics": {
+    "accuracy": {
+      "mean": 0.7501,
+      "std": 0.0115
+    },
+    "precision": {
+      "mean": 0.5188,
+      "std": 0.0145
+    },
+    "recall": {
+      "mean": 0.8087,
+      "std": 0.0271
+    },
+    "f1": {
+      "mean": 0.632,
+      "std": 0.0158
+    },
+    "roc_auc": {
+      "mean": 0.8487,
+      "std": 0.0125
+    },
+    "pr_auc": {
+      "mean": 0.6642,
+      "std": 0.0229
+    }
+  },
+  "final_test_metrics": {
+    "accuracy": 0.7466,
+    "precision": 0.5144,
+    "recall": 0.8102,
+    "f1": 0.6293,
+    "roc_auc": 0.8476,
+    "pr_auc": 0.659
+  },
+  "test_confusion_matrix": [
+    [
+      749,
+      286
+    ],
+    [
+      71,
+      303
+    ]
+  ],
+  "raw_input_columns": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "tenure",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "n_selected_transformed_features": 50,
+  "selected_transformed_features": [
+    "SeniorCitizen",
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges",
+    "AvgMonthlySpend",
+    "ServiceCount",
+    "ContractDurationMonths",
+    "BillingDelta",
+    "IsElectronicCheck",
+    "IsAutoPay",
+    "HasProtectionAddon",
+    "gender_Female",
+    "gender_Male",
+    "Partner_No",
+    "Partner_Yes",
+    "Dependents_No",
+    "Dependents_Yes",
+    "MultipleLines_No",
+    "MultipleLines_Yes",
+    "InternetService_DSL",
+    "InternetService_Fiber optic",
+    "OnlineSecurity_No",
+    "OnlineSecurity_No internet service",
+    "OnlineSecurity_Yes",
+    "OnlineBackup_No",
+    "OnlineBackup_No internet service",
+    "OnlineBackup_Yes",
+    "DeviceProtection_No",
+    "DeviceProtection_No internet service",
+    "DeviceProtection_Yes",
+    "TechSupport_No",
+    "TechSupport_No internet service",
+    "TechSupport_Yes",
+    "StreamingTV_No",
+    "StreamingTV_No internet service",
+    "StreamingTV_Yes",
+    "StreamingMovies_No",
+    "StreamingMovies_Yes",
+    "Contract_Month-to-month",
+    "Contract_One year",
+    "Contract_Two year",
+    "PaperlessBilling_No",
+    "PaperlessBilling_Yes",
+    "PaymentMethod_Bank transfer (automatic)",
+    "PaymentMethod_Credit card (automatic)",
+    "PaymentMethod_Electronic check",
+    "PaymentMethod_Mailed check",
+    "TenureGroup_0-12m",
+    "TenureGroup_25-48m",
+    "TenureGroup_49-72m"
+  ],
+  "artifact_filename": "best_model.pkl",
+  "artifact_sha256": "801ddcf9a9d4ee285a66e622e7dc450330cf0825659d67e88822e6c78c265123",
+  "environment": {
+    "python": "3.11.9",
+    "scikit_learn": "1.6.1",
+    "xgboost": "2.1.4",
+    "pandas": "2.2.3",
+    "numpy": "2.1.3"
+  }
+}

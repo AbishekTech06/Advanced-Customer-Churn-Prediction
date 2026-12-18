@@ -1,0 +1,44 @@
+# Project Configuration for Reproducibility and Anti-Leakage Controls
+
+project:
+  name: "Advanced Customer Churn Prediction Using Explainable AI"
+  random_state: 42
+
+data:
+  dataset_name: "Telco Customer Churn (IBM Sample Dataset)"
+  raw_filename: "WA_Fn-UseC_-Telco-Customer-Churn.csv"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  id_column: "customerID"
+  target_column: "Churn"
+  positive_label: "Yes"
+
+split:
+  # Stratified split performed prior to any preprocessing, feature engineering,
+  # or feature selection that estimates parameters from data.
+  test_size: 0.20
+  stratify: true
+  random_state: 42
+
+cross_validation:
+  strategy: "StratifiedKFold"
+  n_splits: 5
+  shuffle: true
+  random_state: 42
+
+modeling:
+  candidates:
+    - "random_forest"
+    - "xgboost"
+  primary_scoring: "roc_auc"
+  secondary_metrics:
+    - "f1"
+    - "precision"
+    - "recall"
+    - "pr_auc"
+  model_export_dir: "models"
+  best_model_filename: "best_model.pkl"
+
+explainability:
+  method: "shap"
+  figures_dir: "reports/figures"

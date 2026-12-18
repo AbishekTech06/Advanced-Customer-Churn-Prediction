@@ -1,0 +1,11 @@
+feature,mean_abs_shap
+ContractDurationMonths,0.654905
+tenure,0.372055
+OnlineSecurity_No,0.236184
+InternetService_Fiber optic,0.194886
+TechSupport_No,0.149125
+IsElectronicCheck,0.133704
+MonthlyCharges,0.112406
+AvgMonthlySpend,0.105761
+Contract_Month-to-month,0.100745
+PaperlessBilling_No,0.087939

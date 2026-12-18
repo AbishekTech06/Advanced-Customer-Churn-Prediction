@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# Jupyter & Test Caches
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Data & Temporary Artifacts (raw/processed CSVs stay local; best_model.pkl is tracked)
+data/raw/*.csv
+data/processed/*.csv
+data/processed/*.parquet
+models/*.joblib
+*.tmp
+
+# Logs
+*.log
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

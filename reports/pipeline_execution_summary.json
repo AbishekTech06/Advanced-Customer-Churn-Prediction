@@ -1,0 +1,235 @@
+{
+  "feature_engineering": {
+    "original_features": 19,
+    "engineered_features_total": 27,
+    "added_features": [
+      "AvgMonthlySpend",
+      "TenureGroup",
+      "ServiceCount",
+      "ContractDurationMonths",
+      "BillingDelta",
+      "IsElectronicCheck",
+      "IsAutoPay",
+      "HasProtectionAddon"
+    ],
+    "redundant_pairs_ge_0_90": [
+      [
+        "MonthlyCharges",
+        "AvgMonthlySpend",
+        0.9963
+      ]
+    ],
+    "naive_expected_spend_corr_with_total_charges": 0.9996,
+    "target_correlations": {
+      "AvgMonthlySpend": 0.1973,
+      "ServiceCount": -0.0626,
+      "ContractDurationMonths": -0.395,
+      "BillingDelta": 0.004,
+      "IsElectronicCheck": 0.3092,
+      "IsAutoPay": -0.2189,
+      "HasProtectionAddon": -0.184
+    }
+  },
+  "feature_selection": {
+    "n_total_features": 56,
+    "n_selected_features": 50,
+    "n_rejected_features": 6
+  },
+  "cv_summary": {
+    "baseline_rf": {
+      "accuracy": {
+        "mean": 0.7904,
+        "std": 0.0127
+      },
+      "precision": {
+        "mean": 0.6457,
+        "std": 0.0391
+      },
+      "recall": {
+        "mean": 0.4682,
+        "std": 0.0162
+      },
+      "f1": {
+        "mean": 0.5426,
+        "std": 0.0224
+      },
+      "roc_auc": {
+        "mean": 0.8288,
+        "std": 0.0112
+      },
+      "pr_auc": {
+        "mean": 0.6233,
+        "std": 0.0326
+      }
+    },
+    "baseline_xgb": {
+      "accuracy": {
+        "mean": 0.7618,
+        "std": 0.0096
+      },
+      "precision": {
+        "mean": 0.5355,
+        "std": 0.0129
+      },
+      "recall": {
+        "mean": 0.7719,
+        "std": 0.0306
+      },
+      "f1": {
+        "mean": 0.6322,
+        "std": 0.0172
+      },
+      "roc_auc": {
+        "mean": 0.8462,
+        "std": 0.0111
+      },
+      "pr_auc": {
+        "mean": 0.6637,
+        "std": 0.0216
+      }
+    },
+    "tuned_rf": {
+      "accuracy": {
+        "mean": 0.7512,
+        "std": 0.0124
+      },
+      "precision": {
+        "mean": 0.5207,
+        "std": 0.0163
+      },
+      "recall": {
+        "mean": 0.7933,
+        "std": 0.0289
+      },
+      "f1": {
+        "mean": 0.6285,
+        "std": 0.0162
+      },
+      "roc_auc": {
+        "mean": 0.847,
+        "std": 0.0108
+      },
+      "pr_auc": {
+        "mean": 0.6594,
+        "std": 0.0204
+      }
+    },
+    "tuned_xgb": {
+      "accuracy": {
+        "mean": 0.7501,
+        "std": 0.0115
+      },
+      "precision": {
+        "mean": 0.5188,
+        "std": 0.0145
+      },
+      "recall": {
+        "mean": 0.8087,
+        "std": 0.0271
+      },
+      "f1": {
+        "mean": 0.632,
+        "std": 0.0158
+      },
+      "roc_auc": {
+        "mean": 0.8487,
+        "std": 0.0125
+      },
+      "pr_auc": {
+        "mean": 0.6642,
+        "std": 0.0229
+      }
+    }
+  },
+  "winner_label": "Tuned XGBoost",
+  "best_params": {
+    "colsample_bytree": 0.9,
+    "learning_rate": 0.03,
+    "max_depth": 3,
+    "n_estimators": 150,
+    "subsample": 0.8
+  },
+  "test_metrics": {
+    "accuracy": 0.7466,
+    "precision": 0.5144,
+    "recall": 0.8102,
+    "f1": 0.6293,
+    "roc_auc": 0.8476,
+    "pr_auc": 0.659
+  },
+  "test_confusion_matrix": [
+    [
+      749,
+      286
+    ],
+    [
+      71,
+      303
+    ]
+  ],
+  "top_10_shap_features": [
+    {
+      "feature": "ContractDurationMonths",
+      "mean_abs_shap": 0.654905
+    },
+    {
+      "feature": "tenure",
+      "mean_abs_shap": 0.372055
+    },
+    {
+      "feature": "OnlineSecurity_No",
+      "mean_abs_shap": 0.236184
+    },
+    {
+      "feature": "InternetService_Fiber optic",
+      "mean_abs_shap": 0.194886
+    },
+    {
+      "feature": "TechSupport_No",
+      "mean_abs_shap": 0.149125
+    },
+    {
+      "feature": "IsElectronicCheck",
+      "mean_abs_shap": 0.133704
+    },
+    {
+      "feature": "MonthlyCharges",
+      "mean_abs_shap": 0.112406
+    },
+    {
+      "feature": "AvgMonthlySpend",
+      "mean_abs_shap": 0.105761
+    },
+    {
+      "feature": "Contract_Month-to-month",
+      "mean_abs_shap": 0.100745
+    },
+    {
+      "feature": "PaperlessBilling_No",
+      "mean_abs_shap": 0.087939
+    }
+  ],
+  "inference_test": [
+    {
+      "sample": "Sample_High_Risk_MonthToMonth_Fiber",
+      "predicted_class": 1,
+      "predicted_label": "Churn",
+      "churn_probability": 0.9224,
+      "risk_tier": "HIGH RISK"
+    },
+    {
+      "sample": "Sample_New_Customer_ZeroTenure_BlankTotal",
+      "predicted_class": 0,
+      "predicted_label": "No Churn",
+      "churn_probability": 0.195,
+      "risk_tier": "LOW RISK"
+    },
+    {
+      "sample": "Sample_Low_Risk_TwoYear_AutoPay",
+      "predicted_class": 0,
+      "predicted_label": "No Churn",
+      "churn_probability": 0.0534,
+      "risk_tier": "LOW RISK"
+    }
+  ]
+}
