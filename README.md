@@ -112,16 +112,54 @@ python scripts\inference_test.py
 
 # 5. Run automated verification tests
 pytest -v
+
+# 6. Launch interactive Streamlit web dashboard locally
+streamlit run app\app.py
 ```
+Once launched, open `http://localhost:8501` in your browser.
 
 ---
 
-## 10. Project Folder Structure
+## 10. Streamlit Community Cloud Deployment
+1. Ensure the latest verified code, `models/best_model.pkl`, `models/model_metadata.json`, `reports/`, and `requirements.txt` are pushed to `https://github.com/AbishekTech06/Advanced-Customer-Churn-Prediction.git` (`main` branch).
+2. Sign in to [share.streamlit.io](https://share.streamlit.io) with your GitHub account (`AbishekTech06`).
+3. Click **New app** and configure:
+   - **Repository:** `AbishekTech06/Advanced-Customer-Churn-Prediction`
+   - **Branch:** `main`
+   - **Main file path:** `app/app.py`
+   - **Python version (Advanced settings):** `3.11`
+4. Click **Deploy!** — Streamlit Cloud installs dependencies from `requirements.txt` and serves `app/app.py` directly.
+
+---
+
+## 11. Project Screenshots
+All verified screenshots are stored in [reports/screenshots/](reports/screenshots/).
+
+### Streamlit Dashboard Home & Customer Input Form
+![Streamlit Dashboard Home](reports/screenshots/14_streamlit_dashboard_home.png)
+
+### High-Risk vs. Low-Risk Predictions & Probability Gauge
+![High-Risk Customer Prediction](reports/screenshots/16_streamlit_high_risk_prediction.png)
+![Low-Risk Customer Prediction](reports/screenshots/17_streamlit_low_risk_prediction.png)
+
+### Individual SHAP Waterfall & Global Feature Importance
+![Individual SHAP Explanation](reports/screenshots/18_streamlit_individual_shap_explanation.png)
+![Global SHAP Feature Importance](reports/screenshots/19_streamlit_global_feature_importance.png)
+
+### Model Evaluation & Cross-Validation Results
+![Model Evaluation Metrics](reports/screenshots/20_streamlit_model_evaluation_metrics.png)
+![Random Forest vs XGBoost Comparison](reports/screenshots/06_rf_vs_xgboost_comparison.png)
+
+---
+
+## 12. Project Folder Structure
 ```text
 Advanced_ML_Project/
 ├── .gitignore
 ├── README.md
 ├── requirements.txt
+├── app/
+│   └── app.py                # Interactive Streamlit dashboard with live SHAP explanations
 ├── configs/
 │   └── config.yaml
 ├── data/
@@ -173,7 +211,8 @@ Advanced_ML_Project/
 │       └── shap_analysis.py
 └── tests/
     ├── test_preprocessing_and_eda.py
-    └── test_ml_pipeline.py
+    ├── test_ml_pipeline.py
+    └── test_streamlit_app.py
 ```
 
 **Repository URL:** [https://github.com/AbishekTech06/Advanced-Customer-Churn-Prediction.git](https://github.com/AbishekTech06/Advanced-Customer-Churn-Prediction.git)
